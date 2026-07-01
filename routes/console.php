@@ -1,8 +1,17 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+/*
+|--------------------------------------------------------------------------
+| Programación de la sincronización (Laravel 11 / 12)
+|--------------------------------------------------------------------------
+| Pega estas líneas en tu routes/console.php existente.
+| En Laravel 10 va dentro del método schedule() de app/Console/Kernel.php:
+|     $schedule->command('zkteco:sync')->everyTenMinutes()->withoutOverlapping();
+*/
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+use Illuminate\Support\Facades\Schedule;
+
+Schedule::command('zkteco:sync')
+    ->everyTenMinutes()
+    ->withoutOverlapping()   // evita que dos sincronizaciones se encimen
+    ->runInBackground();
